@@ -837,7 +837,7 @@ unwind_jump:;
                 ENTRY(MP_BC_SETUP_FINALLY): {
                     MARK_EXC_IP_SELECTIVE();
                     #if SELECTIVE_EXC_IP
-                    PUSH_EXC_BLOCK((code_state->ip[-1] == MP_BC_SETUP_FINALLY) ? 1 : 0);
+                    PUSH_EXC_BLOCK((opcode == MP_BC_SETUP_FINALLY) ? 1 : 0);
                     #else
                     PUSH_EXC_BLOCK((code_state->ip[0] == MP_BC_SETUP_FINALLY) ? 1 : 0);
                     #endif
@@ -1059,7 +1059,8 @@ unwind_jump:;
                 ENTRY(MP_BC_MAKE_CLOSURE): {
                     DECODE_PTR;
 #ifdef USE_YK
-                    size_t n_closed_over = load_ip_uint8(ip++);
+                    size_t n_closed_over = (ip_word & 0xFF0000) >> 16;
+                    ip++;
 #else
                     size_t n_closed_over = *ip++;
 #endif
@@ -1072,7 +1073,8 @@ unwind_jump:;
                 ENTRY(MP_BC_MAKE_CLOSURE_DEFARGS): {
                     DECODE_PTR;
 #ifdef USE_YK
-                    size_t n_closed_over = load_ip_uint8(ip++);
+                    size_t n_closed_over = (ip_word & 0xFF0000) >> 16;
+                    ip++;
 #else
                     size_t n_closed_over = *ip++;
 #endif
