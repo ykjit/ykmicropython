@@ -572,7 +572,11 @@ mp_obj_t mp_obj_len_maybe(mp_obj_t o_in) {
 mp_obj_t mp_obj_subscr(mp_obj_t base, mp_obj_t index, mp_obj_t value) {
     const mp_obj_type_t *type = mp_obj_get_type(base);
     if (MP_OBJ_TYPE_HAS_SLOT(type, subscr)) {
+#ifdef USE_YK
+        mp_obj_t ret = ((mp_subscr_fun_t) yk_promote((void *) MP_OBJ_TYPE_GET_SLOT(type, subscr)))(base, index, value);
+#else
         mp_obj_t ret = MP_OBJ_TYPE_GET_SLOT(type, subscr)(base, index, value);
+#endif
         if (ret != MP_OBJ_NULL) {
             return ret;
         }

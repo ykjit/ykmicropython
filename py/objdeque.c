@@ -199,6 +199,9 @@ static mp_obj_t deque_pop(mp_obj_t self_in) {
 static MP_DEFINE_CONST_FUN_OBJ_1(deque_pop_obj, deque_pop);
 
 #if MICROPY_PY_COLLECTIONS_DEQUE_SUBSCR
+#ifdef USE_YK
+__attribute__((yk_indirect_inline))
+#endif
 static mp_obj_t deque_subscr(mp_obj_t self_in, mp_obj_t index, mp_obj_t value) {
     if (value == MP_OBJ_NULL) {
         // delete not supported, fall back to mp_obj_subscr() error message
