@@ -2,6 +2,9 @@
 
 set -eu
 
+# FIXME: Hack for https://github.com/rust-lang/cargo/issues/17287
+export CARGO_UNSTABLE_BUILD_DIR_NEW_LAYOUT=false
+
 base="$(pwd)"
 
 # Build micropython normally and run its tests
