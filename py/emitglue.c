@@ -175,6 +175,7 @@ YkLocation *mp_emit_glue_alloc_yk_locations(size_t bytecode_len, const byte *cod
             }
         }
     }
+    yklocs[code_info_size] = yk_location_new();
     return yklocs;
 }
 #endif
