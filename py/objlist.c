@@ -26,6 +26,9 @@
 
 #include <string.h>
 #include <assert.h>
+#ifdef USE_YK
+#include <yk.h>
+#endif
 
 #include "py/objlist.h"
 #include "py/runtime.h"
@@ -158,6 +161,9 @@ static mp_obj_t list_binary_op(mp_binary_op_t op, mp_obj_t lhs, mp_obj_t rhs) {
     }
 }
 
+#ifdef USE_YK
+__attribute__((yk_indirect_inline))
+#endif
 static mp_obj_t list_subscr(mp_obj_t self_in, mp_obj_t index, mp_obj_t value) {
     #if MICROPY_PY_BUILTINS_SLICE
     if (mp_obj_is_type(index, &mp_type_slice)) {
