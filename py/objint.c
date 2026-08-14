@@ -326,6 +326,9 @@ mp_obj_t mp_obj_int_unary_op(mp_unary_op_t op, mp_obj_t o_in) {
 }
 
 // This is called for operations on SMALL_INT that are not handled by mp_binary_op
+#ifdef USE_YK
+__attribute__((yk_indirect_inline))
+#endif
 mp_obj_t mp_obj_int_binary_op(mp_binary_op_t op, mp_obj_t lhs_in, mp_obj_t rhs_in) {
     return mp_obj_int_binary_op_extra_cases(op, lhs_in, rhs_in);
 }

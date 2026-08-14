@@ -657,7 +657,11 @@ mp_obj_t mp_binary_op(mp_binary_op_t op, mp_obj_t lhs, mp_obj_t rhs) {
 generic_binary_op:
     type = mp_obj_get_type(lhs);
     if (MP_OBJ_TYPE_HAS_SLOT(type, binary_op)) {
+#ifdef USE_YK
+        mp_obj_t result = ((mp_binary_op_fun_t) yk_promote((void *) MP_OBJ_TYPE_GET_SLOT(type, binary_op)))(op, lhs, rhs);
+#else
         mp_obj_t result = MP_OBJ_TYPE_GET_SLOT(type, binary_op)(op, lhs, rhs);
+#endif
         if (result != MP_OBJ_NULL) {
             return result;
         }
